@@ -1,0 +1,6 @@
+image,sha256,prediction,confidence,route,human_label
+outputs\demo\sample\inbox\02.png,9cfc68292ff39253535dfc45e5e825e3bb266100d0fdc7c71f39dab62c865e6e,clear,0.828319,review,
+outputs\demo\sample\inbox\03.png,e166c559896130586404b2abd1d97138d0a242a4f048fbff01bec523ae37e3a1,clear,0.943356,review,
+outputs\demo\sample\inbox\04.png,c110df8580f5a9ee72ec626ffc1ce1d4ad60ae4e5f1f148dcfae7ff0e6316110,scratch,0.5775,review,
+outputs\demo\sample\inbox\08.png,87746cf0a1759102b33cf8ecc00667c8eda8a26565ebc3b47591d5639a62041a,clear,0.847247,review,
+outputs\demo\sample\inbox\10.png,aa24caf71fab0a787df48c2bc26a2fbc9d7cbbb803b490aa689d2bd493070360,clear,0.509954,review,

@@ -1,0 +1,109 @@
+{
+  "classes": [
+    "clear",
+    "scratch"
+  ],
+  "backend": "local",
+  "threshold": 0.95,
+  "margin": 0.25,
+  "accepted": 7,
+  "pending": 5,
+  "predictions": [
+    {
+      "image": "outputs\\demo\\sample\\inbox\\00.png",
+      "sha256": "b6496c61dc8ce562fad48acbf281f5f0f58fcd336e4b46a57b1101f1b290894a",
+      "prediction": "clear",
+      "confidence": 0.993144,
+      "route": "accept",
+      "human_label": ""
+    },
+    {
+      "image": "outputs\\demo\\sample\\inbox\\01.png",
+      "sha256": "342e485d4c85ba7159ffefa065c3b78a14f994013be73721f68aaeb45dd00802",
+      "prediction": "scratch",
+      "confidence": 0.988217,
+      "route": "accept",
+      "human_label": ""
+    },
+    {
+      "image": "outputs\\demo\\sample\\inbox\\02.png",
+      "sha256": "9cfc68292ff39253535dfc45e5e825e3bb266100d0fdc7c71f39dab62c865e6e",
+      "prediction": "clear",
+      "confidence": 0.828319,
+      "route": "review",
+      "human_label": ""
+    },
+    {
+      "image": "outputs\\demo\\sample\\inbox\\03.png",
+      "sha256": "e166c559896130586404b2abd1d97138d0a242a4f048fbff01bec523ae37e3a1",
+      "prediction": "clear",
+      "confidence": 0.943356,
+      "route": "review",
+      "human_label": ""
+    },
+    {
+      "image": "outputs\\demo\\sample\\inbox\\04.png",
+      "sha256": "c110df8580f5a9ee72ec626ffc1ce1d4ad60ae4e5f1f148dcfae7ff0e6316110",
+      "prediction": "scratch",
+      "confidence": 0.5775,
+      "route": "review",
+      "human_label": ""
+    },
+    {
+      "image": "outputs\\demo\\sample\\inbox\\05.png",
+      "sha256": "0c6ee3f5c6c07da1ee2746d342674910ebcdd8860af3466226c786cc9a85a252",
+      "prediction": "clear",
+      "confidence": 0.995988,
+      "route": "accept",
+      "human_label": ""
+    },
+    {
+      "image": "outputs\\demo\\sample\\inbox\\06.png",
+      "sha256": "ee3783d45824a38ea36e1e6aebdcf40f074dc7927ac46b126874ed85cef957ae",
+      "prediction": "clear",
+      "confidence": 0.992528,
+      "route": "accept",
+      "human_label": ""
+    },
+    {
+      "image": "outputs\\demo\\sample\\inbox\\07.png",
+      "sha256": "bb8ba6ee92a02ebe92b88af98791dda5fe5d3df9d6e19f8790d48522493e50c8",
+      "prediction": "scratch",
+      "confidence": 0.991941,
+      "route": "accept",
+      "human_label": ""
+    },
+    {
+      "image": "outputs\\demo\\sample\\inbox\\08.png",
+      "sha256": "87746cf0a1759102b33cf8ecc00667c8eda8a26565ebc3b47591d5639a62041a",
+      "prediction": "clear",
+      "confidence": 0.847247,
+      "route": "review",
+      "human_label": ""
+    },
+    {
+      "image": "outputs\\demo\\sample\\inbox\\09.png",
+      "sha256": "6f80956bc2fbf12f1735e378cedb53b79b3794628053171711ff39909e3a4a6b",
+      "prediction": "clear",
+      "confidence": 0.965883,
+      "route": "accept",
+      "human_label": ""
+    },
+    {
+      "image": "outputs\\demo\\sample\\inbox\\10.png",
+      "sha256": "aa24caf71fab0a787df48c2bc26a2fbc9d7cbbb803b490aa689d2bd493070360",
+      "prediction": "clear",
+      "confidence": 0.509954,
+      "route": "review",
+      "human_label": ""
+    },
+    {
+      "image": "outputs\\demo\\sample\\inbox\\11.png",
+      "sha256": "e1fff082a2150c74ed1ba74a3aaf760333874acb3d3e6aa97381bdf01beb04b3",
+      "prediction": "clear",
+      "confidence": 0.994243,
+      "route": "accept",
+      "human_label": ""
+    }
+  ]
+}

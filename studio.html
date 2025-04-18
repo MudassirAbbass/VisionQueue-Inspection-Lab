@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VisionQueue Inspection Lab</title><link rel="stylesheet" href="/studio.css">
+<script src="/studio.js" defer></script></head>
+<body><main><div class="mast"><b>VisionQueue Inspection Lab</b><span>Local workspace</span></div>
+<div class="top"><span id="crumb"></span><select id="history" aria-label="Load previous results"></select></div>
+<h1 id="title"></h1><p id="subtitle"></p>
+<div class="columns"><section>
+<div class="bar"><h2>Inputs</h2><button class="link" id="reset">Reset example</button></div>
+<form id="form"><div id="fields"></div>
+<button id="run" type="submit">Classify batch</button>
+<p class="note">Runs stay on this computer. Use only authorized, de-identified data.</p></form>
+</section><section id="panel"><div class="bar"><h2>Results</h2><span class="tag" id="tag">Ready</span></div><div id="res" aria-live="polite"></div></section></div>
+</main></body></html>
