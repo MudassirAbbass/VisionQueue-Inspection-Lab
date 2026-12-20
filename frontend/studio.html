@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>VisionQueue</title>
+    <link rel="stylesheet" href="/studio.css" />
+    <script src="/studio.js" defer></script>
+  </head>
+  <body>
+    <form class="panel" id="gate" hidden>
+      <h1>VisionQueue</h1>
+      <p id="issue"></p>
+      <label for="secret">Workspace key</label
+      ><input
+        id="secret"
+        type="password"
+        required
+        autocomplete="current-password"
+      /><button class="primary">Unlock</button>
+    </form>
+    <div id="shell" hidden>
+      <header>
+        <div class="identity">
+          <svg
+            class="logo"
+            viewBox="0 0 38 38"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M3 14V4H14 M24 4H35V14 M3 24V34H14 M24 34H35V24 M3 19H35 M12 14V24 M19 14V24 M26 14V24"
+            /></svg
+          ><span id="brand">VisionQueue</span>
+        </div>
+        <nav aria-label="VisionQueue">
+          <a href="#inspection-queue">Inspection queue</a
+          ><a href="#batch-register">Batch register</a
+          ><a href="#surface-photos">Surface photos</a>
+        </nav>
+        <div class="tools">
+          <select id="history" aria-label="Open saved run"></select
+          ><button id="erase" hidden>Delete run</button
+          ><button id="logout" hidden>Sign out</button>
+        </div>
+      </header>
+      <main>
+        <section id="work"></section>
+        <section id="custom" hidden>
+          <div class="spread">
+            <h1>Surface photos</h1>
+            <span id="tag" class="chip"></span>
+          </div>
+          <p id="subtitle"></p>
+          <div class="custom">
+            <form id="form" class="panel">
+              <div id="fields"></div>
+              <p class="note">
+                Use non-sensitive inputs. Saved files are stored locally on the
+                server.
+              </p>
+              <div class="actions">
+                <button class="primary" id="run" type="submit">
+                  Classify batch</button
+                ><button type="button" id="reset">Reset inputs</button>
+              </div>
+            </form>
+            <article class="panel" id="res"></article>
+          </div>
+        </section>
+        <footer id="trace"></footer>
+      </main>
+    </div>
+    <div id="status" role="status"></div>
+  </body>
+</html>

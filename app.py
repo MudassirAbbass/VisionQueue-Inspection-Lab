@@ -184,7 +184,7 @@ class Handler(BaseHTTPRequestHandler):
         path=urlsplit(self.path).path
         try:
             if path in ('/','/studio.js','/studio.css'):
-                file=ROOT/('studio.html' if path=='/' else path[1:])
+                file=ROOT/'frontend'/('studio.html' if path=='/' else path[1:])
                 return self.send(file.read_bytes(),{'.html':'text/html','.js':'text/javascript','.css':'text/css'}[file.suffix]+'; charset=utf-8')
             if path=='/config':
                 return self.send(dict(defaults=configuration(),sample=load(ROOT/'example-results/report.json'),history=[load(p) for p in sorted(RUNS.glob('*/record.json'),reverse=True)[:80]]))

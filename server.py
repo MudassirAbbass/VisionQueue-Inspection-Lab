@@ -140,7 +140,7 @@ def logout():
 @web.get("/studio.css")
 @web.get("/studio.js")
 def public():
-    return send_file(ROOT / ("studio.html" if request.path == "/" else request.path[1:]))
+    return send_file(ROOT / "frontend" / ("studio.html" if request.path == "/" else request.path[1:]))
 
 
 @web.get("/config")
@@ -263,5 +263,5 @@ if __name__ == "__main__":
         raise SystemExit("Set WORKSPACE_KEY with at least 24 random characters for remote use.")
     if not study.ready():
         raise SystemExit("Run python fetch_assets.py before starting.")
-    serve(web, host=host, port=int(os.getenv("PORT",8080)), threads=6, channel_timeout=180,
+    serve(web, host=host, port=int(os.getenv("PORT",8925)), threads=6, channel_timeout=180,
           max_request_body_size=17*1024*1024, expose_tracebacks=False)

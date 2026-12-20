@@ -1,0 +1,57 @@
+{
+  "folders": [
+    {
+      "name": "VisionQueue-Inspection-Lab",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "python.defaultInterpreterPath": "\u00a7{workspaceFolder}/.venv",
+    "files.exclude": {
+      "**/__pycache__": true
+    }
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Download assets",
+        "type": "process",
+        "command": "\u00a7{workspaceFolder}/.venv/bin/python",
+        "windows": {
+          "command": "\u00a7{workspaceFolder}/.venv/Scripts/python.exe"
+        },
+        "args": [
+          "fetch_assets.py"
+        ],
+        "problemMatcher": []
+      },
+      {
+        "label": "Run tests",
+        "type": "process",
+        "command": "\u00a7{workspaceFolder}/.venv/bin/python",
+        "windows": {
+          "command": "\u00a7{workspaceFolder}/.venv/Scripts/python.exe"
+        },
+        "args": [
+          "-m",
+          "unittest",
+          "-v"
+        ],
+        "problemMatcher": []
+      },
+      {
+        "label": "Start VisionQueue-Inspection-Lab",
+        "type": "process",
+        "command": "\u00a7{workspaceFolder}/.venv/bin/python",
+        "windows": {
+          "command": "\u00a7{workspaceFolder}/.venv/Scripts/python.exe"
+        },
+        "args": [
+          "server.py"
+        ],
+        "problemMatcher": []
+      }
+    ]
+  }
+}
