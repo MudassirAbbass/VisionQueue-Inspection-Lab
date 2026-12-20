@@ -7,3 +7,7 @@ outputs/
 *.keras
 *.npz
 data/
+
+assets/
+.env*
+*.sqlite3*

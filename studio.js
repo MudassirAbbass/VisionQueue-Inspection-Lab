@@ -27,7 +27,7 @@ function controls(n){
 
 }
 function history(){
- $('history').innerHTML='<option value="">Previous runs</option>'+cfg.history.filter(r=>r.project===project).map(r=>'<option value="'+esc(r.id)+'">'+esc(r.created)+' · '+esc(r.id.slice(-4))+'</option>').join('');
+ $('history').innerHTML='<option value="">Previous runs</option>'+cfg.history.filter(r=>r.project===project).map(r=>'<option value="'+esc(r.id)+'">'+(r.kind==='study'?'Study · ':'Custom · ')+esc(r.created)+' · '+esc(r.id.slice(-4))+'</option>').join('');
 }
 function openProject(n){
  if(busy)return;
@@ -38,7 +38,7 @@ function openProject(n){
  $('fields').innerHTML=controls(n);
  history();
  $('tag').textContent='Ready';
- $('res').innerHTML='<h3>Example result</h3>'+note('This saved example uses the original project settings. Run the experiment to generate a new result.')+view({report:cfg.sample,project:n,files:[]})+note('Run history contains results from this computer only.');
+ $('res').innerHTML='<h3>Example result</h3>'+note('This saved example uses the original project settings. Run the experiment to generate a new result.')+view({report:cfg.sample,project:n,files:[]})+note('Run history contains results from this browser session.');
 }
 function view(rec){
  const {project:n,report:r,id,files}=rec;
@@ -73,7 +73,7 @@ async function inputs(){
  for(const input of document.querySelectorAll('input[type=file]')){
   const files=Array.from(input.files);
   total+=files.reduce((s,f)=>s+f.size,0);
-  if(total>32*1024*1024)throw Error('Limit all uploads to 32 MB.');
+  if(total>10*1024*1024)throw Error('Limit all uploads to 10 MB.');
   d[input.id]=await Promise.all(files.map(fileData));
  }
  return d;
@@ -81,22 +81,89 @@ async function inputs(){
 async function perform(action,keep=false){
  if(busy)return;
  busy=true;$('run').disabled=true;$('history').disabled=true;$('tag').textContent='Working';
- if(!keep)$('res').innerHTML='<progress></progress>'+note('Running locally. This can take a few seconds.');
+ if(!keep)$('res').innerHTML='<progress></progress>'+note('Processing the run. This can take a few seconds.');
  try{
   const result=await action();
   cfg.history=[result,...cfg.history.filter(x=>x.id!==result.id)].slice(0,80);
-  history();$('history').value=result.id;display(result);
+  history();$('history').value=result.id;saved(result);
  }catch(e){
   $('tag').textContent='Check input';
   if(!keep)$('res').innerHTML='';
   $('res').insertAdjacentHTML('afterbegin','<p class="bad">'+esc(e.message)+'</p>');
  }finally{busy=false;$('run').disabled=false;$('history').disabled=false}
 }
+const formatCell=x=>typeof x==='number'?+x.toFixed(5):x;
+function insight(data){
+ const r=data.report;
+ const heat=r.heat?'<div class="matrix">'+r.heat.map((row,i)=>'<div><span>'+esc(r.labels[i])+'</span>'+row.map((v,j)=>'<b title="Layer '+(j+1)+'" style="background:color-mix(in srgb,var(--green) '+Math.min(72,Math.round(v*200))+'%,white);color:'+(v>.22?'white':'#142337')+'">'+Number(v).toFixed(3)+'</b>').join('')+'</div>').join('')+'</div>':'';
+ const photos=(r.photos||[]).map(([key,src])=>'<figure><img alt="'+esc(key)+'" src="'+esc(src)+'"><figcaption>'+esc(key)+'</figcaption>'+(project===5&&data.id?'<div class="decisionbox"><select aria-label="Correct digit for '+esc(key)+'">'+Array.from({length:10},(_,i)=>'<option>'+i+'</option>').join('')+'</select><button type="button" data-ticket="'+esc(key)+'">Save</button></div>':'')+'</figure>').join('');
+ const bars=r.chart||[],max=Math.max(.000001,...bars.map(Math.abs));
+ let graphic='<div class="plot">'+bars.map((v,i)=>'<div title="'+(i+1)+' · '+fmt(v)+'" style="height:'+Math.max(2,Math.abs(v)/max*100)+'%">'+(bars.length<=6?'<small>'+Number(v).toFixed(3)+'</small>':'')+'</div>').join('')+'</div>';
+ if(project===9)graphic=heat;
+ if(project===4||project===11)graphic='<div class="matches">'+r.rows.map((v,i)=>'<article><b>'+esc(v[1])+'</b><p>'+esc(v[0])+'</p><meter min="0" max="1" value="'+bars[i]+'"></meter><small>'+esc(v[project===4?3:2])+' · '+fmt(bars[i])+'</small>'+(project===4?'<blockquote>'+esc(v[2])+'</blockquote>':'')+'</article>').join('')+'</div>';
+ if(project===10)graphic='<div class="letter">'+esc(r.query)+'</div>';
+ if(project===12)graphic='<div class="distribution">'+bars.map((v,i)=>'<i title="'+fmt(v)+'" style="left:'+Math.min(v*97,97)+'%;top:'+((i%5)*15+10)+'px"></i>').join('')+'<em style="left:'+r.parameter*97+'%"></em></div>';
+ return kpis(r.metrics)+(photos?'<div class="photos">'+photos+'</div>':'')+'<h3>'+esc(r.caption)+'</h3>'+graphic+note(r.note)+table(r.columns,r.rows.map(row=>row.map(formatCell)));
+}
+function saved(rec){
+ $('tag').textContent='Saved';
+ if(rec.kind==='study'){
+  $('res').innerHTML=insight(rec)+'<h3>Export run</h3><div class="files">'+rec.files.map(file=>'<a download href="/file/'+rec.id+'/'+encodeURIComponent(file)+'">'+esc(file)+'</a>').join('')+'</div>';
+  document.querySelectorAll('[data-ticket]').forEach(el=>el.onclick=()=>perform(()=>api('/review',{id:rec.id,image:el.dataset.ticket,label:el.previousElementSibling.value}),true));
+ }else display(rec);
+ if(cfg.study){
+  $('res').insertAdjacentHTML('beforeend','<footer><span>'+esc(rec.created)+'</span><button class="link" id="erase">Delete run</button></footer>');
+  $('erase').onclick=async()=>{
+   if(!confirm('Delete this run and its files?'))return;
+   try{await api('/erase',{id:rec.id});cfg.history=cfg.history.filter(x=>x.id!==rec.id);switchView(isStudy)}
+   catch(err){$('tag').textContent=err.message}
+  };
+ }
+}
+let isStudy=false;
+const customButton=$('run').textContent;
+function switchView(study){
+ if(busy)return;
+ isStudy=!!(study&&cfg.study);
+ $('reference').setAttribute('aria-pressed',String(isStudy));
+ $('personal').setAttribute('aria-pressed',String(!isStudy));
+ $('run').textContent=customButton;
+ if(!isStudy){
+  openProject(project);
+  if(cfg.study)$('res').innerHTML=$('res').innerHTML.replace('this computer only','this browser session');
+  return;
+ }
+ const d=cfg.study;
+ $('title').textContent=d.title;
+ $('subtitle').textContent=d.desc;
+ $('crumb').textContent=d.dataset+'   /   '+d.model;
+ $('tag').textContent=cfg.preview?'Reference run':'Ready';
+ $('fields').innerHTML=(d.label?'<label for="prompt">'+esc(d.label)+'</label><textarea maxlength="1200" rows="'+(project===12?1:5)+'" id="prompt">'+esc(d.query)+'</textarea>':'')+
+ '<label for="dial">'+esc(d.parameter)+' <output id="value">'+d.value+'</output></label><input id="dial" type="range" step="'+d.step+'" min="'+d.min+'" max="'+d.max+'" value="'+d.value+'"><div class="bounds"><span>'+d.min+'</span><span>'+d.max+'</span></div>'+
+ '<dl><dt>Dataset</dt><dd>'+esc(d.dataset)+'</dd><dt>Backbone</dt><dd>'+esc(d.model)+'</dd></dl>';
+ $('dial').oninput=()=>$('value').textContent=$('dial').value;
+ $('run').textContent=d.action;
+ history();
+ $('res').innerHTML=cfg.preview?insight({report:cfg.preview})+note('Saved reference output. Run again for a new measurement.') :note('Run the study to inspect scores and export the results.');
+}
 async function start(){
- cfg=await api('/config');
- $('reset').onclick=()=>openProject(project);
+ try{cfg=await api('/config')}catch(err){
+  $('access').hidden=false;$('workspace').hidden=true;
+  $('unlock').onsubmit=async ev=>{
+   ev.preventDefault();
+   try{await api('/auth',{key:$('secret').value});location.reload()}
+   catch(e){$('autherror').textContent='Access failed. Check your key or service status.'}
+  };return;
+ }
+ $('modes').hidden=!cfg.study;
+ $('personal').hidden=!!cfg.demo;
+ $('logout').hidden=!cfg.private;
+ $('logout').onclick=async()=>{await api('/logout',{});location.reload()};
+ $('reference').onclick=()=>switchView(true);
+ $('personal').onclick=()=>switchView(false);
+ $('reset').onclick=()=>switchView(isStudy);
  $('history').onchange=()=>{const id=$('history').value;if(id)perform(()=>api('/run/'+id))};
- $('form').onsubmit=e=>{e.preventDefault();perform(async()=>api('/run',{project,inputs:await inputs()}))};
- openProject(project);
+ $('form').onsubmit=e=>{e.preventDefault();perform(async()=>isStudy?api('/study',{project,query:$('prompt')?.value||'',value:+$('dial').value}):api('/run',{project,inputs:await inputs()}))};
+ switchView(!!cfg.study);
 }
 start().catch(e=>{$('res').textContent=e.message});

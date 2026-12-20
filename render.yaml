@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: ma-visionqueue-inspection-lab
+    runtime: docker
+    plan: free
+    repo: https://github.com/MudassirAbbass/VisionQueue-Inspection-Lab
+    branch: main
+    healthCheckPath: /healthz
+    autoDeploy: false
+    envVars:
+      - key: SECURE_COOKIES
+        value: "1"
+      - key: PUBLIC_DEMO
+        value: "1"
